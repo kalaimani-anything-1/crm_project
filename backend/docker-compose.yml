@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mmxtradeflow-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: testdb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mmxtradeflow-backend
+    restart: always
+    depends_on:
+      - db
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      DATABASE_URL: postgresql://postgres:root@db:5432/testdb
+      SESSION_SECRET: mmx-trade-flow-super-secret-key-2024-make-this-very-long-and-random
+      STORAGE_TYPE: local
+      AI_INTEGRATIONS_OPENAI_BASE_URL: https://api.openai.com/v1
+      AI_INTEGRATIONS_OPENAI_API_KEY: dummy-key
+    ports:
+      - "5000:5000"
+    command: ["node", "dist/index.js"]
+
+volumes:
+  db_data:

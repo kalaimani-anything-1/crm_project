@@ -1,0 +1,19 @@
+# Ignore node_modules (we reinstall them in the Dockerfile)
+node_modules/
+
+# Ignore environment files (optional but useful for local dev secrets)
+.env
+
+# Ignore build files (we copy them from the builder stage)
+dist/
+
+# Ignore version control files
+.git/
+
+# Ignore Docker-related files
+.dockerignore
+Dockerfile
+
+# Ignore any temporary or local config files
+*.log
+*.tmp
